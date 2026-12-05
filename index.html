@@ -52,6 +52,18 @@ small{opacity:.7}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px}#lb img{max-width:100%;max-height:100%;border-radius:10px}
 #mu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:60;width:44px;height:44px;padding:0;font-size:1.25rem;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--pink);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:1rem;outline:none;margin:12px 0;resize:vertical}
+.cart{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bub{position:absolute;left:8px;right:8px;top:8px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.93);color:#8a2c52;font-weight:600;font-size:.95rem;display:none;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chip{padding:8px 14px;font-size:.95rem;font-weight:600;background:rgba(255,255,255,.16);box-shadow:none;border:1px solid rgba(255,255,255,.3)}.chip.sel{background:linear-gradient(135deg,#ff5c8a,#d6246e);border-color:transparent}
+#gm{position:fixed;inset:0;z-index:55;background:rgba(25,5,18,.86);backdrop-filter:blur(3px);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#gh{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;font-weight:600;font-size:1.15rem;z-index:4}
+.gh{position:absolute;top:-60px;animation:gfall linear forwards;cursor:pointer;line-height:1;padding:6px}
+@keyframes gfall{to{transform:translateY(var(--h))}}#gm.pz .gh{animation-play-state:paused}
+#gr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,380px);z-index:6;max-height:88%;overflow-y:auto}
+#gm{background:none;backdrop-filter:none;pointer-events:none;z-index:40}#gm .gh{pointer-events:auto}
+#gh{justify-content:flex-start;pointer-events:none}#gsc{background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px;font-size:1rem}
+#gr{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -78,7 +90,7 @@ textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--
 
 <section class="stage" id="s3">
   <h1 id="greet"></h1>
-  <div id="bq" style="width:min(88vw,340px)"></div><div id="cp" style="width:min(78vw,300px)"><div class="cart"><img id="cimg" alt=""><span class="fh" style="left:36%">❤️</span><span class="fh d" style="left:54%">💕</span></div><p style="font-family:'Great Vibes',cursive;font-size:1.9rem;color:#ffb3c6;margin:8px 0 0"><span id="ccap">Sajin &amp; Aleena 💞</span></p></div>
+  <div id="bq" style="width:min(88vw,340px)"></div><div id="cp" style="width:min(78vw,300px)"><div class="cart"><img id="cimg" alt=""><span class="fh" style="left:36%">❤️</span><span class="fh d" style="left:54%">💕</span><div id="bub"></div></div><p style="font-family:'Great Vibes',cursive;font-size:1.9rem;color:#ffb3c6;margin:8px 0 0"><span id="ccap">Sajin &amp; Aleena 💞</span><small style="display:block;font-family:Quicksand,sans-serif;font-size:.8rem;opacity:.75;margin-top:2px">Tap us 💕</small></p></div>
   <p style="font-size:1.2rem">Sending you a bouquet of my love 🌹<br>– Sajin</p>
   <button id="next">One more thing… 💌</button>
 </section>
@@ -89,6 +101,8 @@ textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--
   <p style="margin:6px 0">Today’s note for you 💖</p>
   <div class="card" id="sc"><p class="quote" id="quote"></p><canvas id="scr"></canvas></div>
   <div id="task" class="card" style="display:none;margin-top:14px"><b>💌 Today’s surprise task</b><p id="tt" style="margin:8px 0 0"></p></div>
+  <p style="margin:12px 0 0"><small>💖 Tap the falling hearts: catch 10, 20 and 30 for surprises 🎁</small></p>
+  <div class="card" id="mood" style="margin-top:16px"><b>💭 How are you feeling right now?</b><div id="chips"></div><p id="mm" style="min-height:1.4em;margin:12px 0 0;color:#ffd0dc"></p></div>
   <div class="card" id="msgbox" style="margin-top:16px"><b>💌 Send Sajin a message</b><textarea id="mt" rows="3" maxlength="500" placeholder="Write anything you want to tell me…"></textarea><button id="ms" style="font-size:1rem;padding:10px 22px">Send 💖</button><p id="mst" style="min-height:1.2em;margin:8px 0 0;color:#ffb3c6"></p></div>
   <button id="a2hs" style="margin-top:18px;font-size:1rem;padding:10px 22px">📲 Add to home screen</button>
   <div id="how" class="card" style="display:none;margin-top:12px;font-size:.95rem;text-align:left"></div>
@@ -96,6 +110,7 @@ textarea{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--
 </section>
 
 <div id="lb" style="display:none"></div>
+<div id="gm" style="display:none"><div id="gh"><span id="gsc"></span></div><div id="gr" class="card" style="display:none"></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -142,7 +157,7 @@ function loop(t){cx.clearRect(0,0,cv.width,cv.height);
  requestAnimationFrame(loop)}
 setTheme();requestAnimationFrame(loop);
 
-function show(id){document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');setTheme(id==='s3'?window.FT:null)}
+function show(id){document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');setTheme(id==='s3'?window.FT:null);if(window.hearts)window.hearts(id==='s3'||id==='s4')}
 
 /* ---- Time-based greetings & colours ---- */
 const HR=new Date().getHours();
@@ -266,6 +281,56 @@ $('ms').onclick=async()=>{const m=$('mt').value.trim();if(!m){$('mst').textConte
  else if(CFG.wa){window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('From Aleena 💌: '+m),'_blank');$('mst').textContent='Opening WhatsApp…'}
  else $('mst').textContent='Couldn’t send right now. Please try again later 💔';
  $('ms').disabled=false};
+/* ---- Hearts burst, tap-the-couple, catch-the-hearts, mood check-in ---- */
+function puff(par,x,y,n,ch,dist){for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=ch[i%ch.length];
+ s.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;font-size:'+(16+Math.random()*12)+'px;pointer-events:none;z-index:4';par.appendChild(s);
+ const a=Math.random()*6.28,d=dist*(.5+Math.random()*.7);
+ s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:'translate(calc(-50% + '+Math.cos(a)*d+'px),calc(-50% + '+(Math.sin(a)*d-30)+'px)) scale(1.2)',opacity:0}],{duration:900+Math.random()*400,easing:'ease-out'}).onfinish=()=>s.remove()}}
+const SAY=['Sajin: You look beautiful today, Aleena 😍','Aleena: I love you, Sajin 💖','Sajin: Hold my hand, never let go 🤝','Aleena: You’re my favourite person 🥰','Sajin: Come here, one big hug 🤗','Aleena: Always and forever 💞','Sajin: You’re my today and all my tomorrows 🌹','Aleena: Take me on a long date soon 🌙','Sajin: Smile for me… there it is 😊','Aleena: You make my heart so happy 💕'];
+let ct=0,ci=0,bt=null;
+$('cp').querySelector('.cart').onclick=e=>{const el=e.currentTarget,r=el.getBoundingClientRect();
+ puff(el,e.clientX-r.left,e.clientY-r.top,10,['❤️','💖','💕','✨'],90);pop();ct++;
+ if(ct%3===0){const b=$('bub');b.textContent=SAY[ci++%SAY.length];b.style.display='block';clearTimeout(bt);bt=setTimeout(()=>b.style.display='none',3200)}};
+
+const HE=['❤️','💖','💗','💕','💘'];let gs=0,gp=false,gi=null,SX=null;
+const GRW={10:{t:'💌 10 hearts!',m:'You’ve caught 10 of my hearts already… keep them, they were always yours.'},
+ 20:{t:'📸 20 hearts!',m:'Look what I found for you: one of my favourite memories of us. 💖',p:1},
+ 30:{t:'🏆 30 hearts!',m:'You caught my whole heart, Aleena. Today’s secret: you are my everything, and I can’t wait to hug you. 🤗',p:1}};
+function pop(){if(muted)return;try{SX=SX||new (window.AudioContext||window.webkitAudioContext)();if(SX.state==='suspended')SX.resume();
+ const t=SX.currentTime,o=SX.createOscillator(),g=SX.createGain(),f=[784,880,988,1175,1319][Math.floor(Math.random()*5)];
+ o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.09);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+ o.connect(g);g.connect(SX.destination);o.start(t);o.stop(t+.25)}catch(e){}}
+function spawn(){if(gp)return;const e=document.createElement('span');e.className='gh';e.textContent=HE[Math.floor(Math.random()*HE.length)];
+ e.style.left=Math.random()*(innerWidth-56)+'px';e.style.fontSize=(30+Math.random()*18)+'px';e.style.animationDuration=(5+Math.random()*3)+'s';
+ e.onpointerdown=ev=>{ev.preventDefault();if(gp)return;const r=e.getBoundingClientRect();e.remove();gs++;$('gsc').textContent='💖 '+gs;pop();
+  puff($('gm'),r.left+r.width/2,r.top+r.height/2,8,['✨','💖','💕'],65);
+  const R=GRW[gs];if(R){gp=true;$('gm').classList.add('pz');const ph=document.querySelectorAll('#show img');
+   const c=$('gr');c.innerHTML='<b>'+R.t+'</b><p>'+R.m+'</p>'+(R.p&&ph.length?'<img src="'+ph[Math.floor(Math.random()*ph.length)].src+'" style="width:75%;border-radius:10px;border:6px solid #fff;margin-bottom:10px">':'')+'<br><button id="gk2" style="font-size:1rem;padding:10px 22px">Keep catching 💖</button>';c.style.display='block';
+   $('gk2').onclick=()=>{c.style.display='none';gp=false;$('gm').classList.remove('pz')};
+   if(gs===30)notify('💖 Aleena caught 30 hearts','She unlocked all the heart surprises.')}};
+ e.onanimationend=()=>e.remove();$('gm').appendChild(e)}
+window.hearts=function(on){clearInterval(gi);$('gm').querySelectorAll('.gh').forEach(e=>e.remove());
+ if(!on){$('gm').style.display='none';return}
+ const g=$('gm');g.style.setProperty('--h',(innerHeight+140)+'px');g.style.display='block';$('gsc').textContent='💖 '+gs;gi=setInterval(spawn,850)};
+
+const MOODS=[['😊','Happy','That makes my whole day, Aleena! Keep smiling, it’s my favourite thing to see. 💖'],
+['😴','Tired','Rest a little, my love. Drink some water, close your eyes for five minutes. I’m so proud of you. 🌙'],
+['🥺','Missing you','I miss you too, more than you know. Close your eyes… I’m right there holding your hand. 🤝'],
+['🤗','Need a hug','Sending you the biggest, warmest hug right now. Hold on tight, a real one is coming soon. 🫂'],
+['😘','Need a kiss','Muah! One on your forehead, one on your cheek, and a long one saved for when I see you. 😘'],
+['🧸','Need cuddles','Blanket on, phone down, and imagine me right beside you. I’m cuddling you in my thoughts. 🧸'],
+['💭','Thinking of you','I was thinking of you too. You’re always on my mind. 💭'],
+['😍','Feeling cute','I know… you always are. Send me a selfie, I want to see that smile! 📸'],
+['🌹','Want a date','Then it’s a date. Tell me where and when, and I’ll be there with flowers. 🌹'],
+['😔','Sad','Come here, my love. Whatever it is, you’re not alone. I’m with you. Call me if you want to talk. 💞'],
+['📞','Want to talk','I’m all yours. Call me now, I’ll drop everything for you. 📞'],
+['🥰','Feeling loved','Good, because you are, every second of every day. I love you. 🥰']];
+$('chips').innerHTML=MOODS.map((m,i)=>'<button class="chip" data-i="'+i+'">'+m[0]+' '+m[1]+'</button>').join('');
+let mt=null;
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const m=MOODS[b.dataset.i];
+ [...$('chips').children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('mm').textContent=m[2];
+ clearTimeout(mt);mt=setTimeout(()=>notify('💭 Aleena’s mood: '+m[0]+' '+m[1],'She tapped “'+m[1]+'”.\nThe page replied: '+m[2]),2500)};
 </script>
 </body>
 </html>
